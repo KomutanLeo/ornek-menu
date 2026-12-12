@@ -594,6 +594,91 @@ footer .credit .cr-k{font-size:10px;letter-spacing:.22em;text-transform:uppercas
 footer .credit .cr-n{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:800;letter-spacing:.03em;color:var(--brand);font-variant-numeric:tabular-nums}
 footer .credit .cr-s{font-size:10.5px;color:#CDBBA3}
 
+/* ===== round 13: touch feel, transitions, polish ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--soft:cubic-bezier(.22,1,.36,1)}
+/* press: sinks a touch, springs back on release */
+.card,.row,.tile,.add,.gb,.gopt,.big,#cartbar button,.credit,.chip,.jokers button,.seg button,.qty button{transition-property:transform,opacity,filter,box-shadow,background,color,border-color;will-change:auto}
+.fx-down{transform:scale(.965)!important;transition-duration:.12s!important;transition-timing-function:var(--soft)!important}
+.card.fx-down,.row.fx-down{transform:scale(.985)!important}
+.chip.fx-down{transform:scale(.92)!important}
+.fx-up{transition-duration:.45s!important;transition-timing-function:var(--spring)!important}
+.fx-clip{overflow:hidden}
+.fx-rip{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.25) 40%,rgba(255,255,255,0) 70%);transform:scale(0);opacity:1;animation:rip .55s var(--soft) forwards;z-index:0}
+.fx-rip.soft{background:radial-gradient(circle,rgba(242,182,50,.32) 0,rgba(242,182,50,.12) 45%,rgba(242,182,50,0) 70%)}
+.fx-rip.out{opacity:0;transition:opacity .5s ease}
+@keyframes rip{to{transform:scale(1)}}
+.add>:not(.fx-rip),.gb>:not(.fx-rip),.big>:not(.fx-rip),.gopt>:not(.fx-rip),#cartbar button>:not(.fx-rip){position:relative;z-index:1}
+/* scroll progress */
+.fx-prog{position:fixed;left:0;top:0;right:0;height:3px;z-index:95;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--brand) 60%,#FFE07A);box-shadow:0 0 10px rgba(255,194,26,.55);pointer-events:none}
+/* hero: glow drifts with scroll, words get a brand underline sweep */
+.hero::before{translate:0 var(--py,0)}
+.hero-t em{background:linear-gradient(90deg,var(--mus),#FFE07A,var(--mus));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:emShine 5s linear infinite}
+@keyframes emShine{to{background-position:-200% 0}}
+.search{transition:background .25s,border-color .25s,box-shadow .35s var(--soft)}
+.search:focus-within{box-shadow:0 0 0 4px rgba(242,182,50,.18)}
+/* marquee edges fade */
+.marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* nav: active chip lifts */
+.nav-pill{box-shadow:0 6px 16px -6px rgba(21,17,14,.55);transition:transform .55s var(--spring),width .45s var(--soft)}
+.chip.on{transform:translateY(-1px)}
+/* cards: richer reveal, soft depth, desktop tilt with a light spot */
+.js .rv{transform:translateY(26px) scale(.975);transition-timing-function:var(--soft);transition-duration:.85s}
+.js .rv.in{transform:none}
+.card,.row,.tile{box-shadow:0 1px 0 rgba(21,17,14,.03),0 10px 26px -18px rgba(21,17,14,.35)}
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);background-size:250% 100%;background-position:130% 0;opacity:0}
+.card.in::after{animation:cardSheen 1.3s var(--soft) .35s 1 both}
+@keyframes cardSheen{0%{opacity:1}100%{opacity:1;background-position:-60% 0}}
+.fx-tilt,.js .rv.in.fx-tilt{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-2px);box-shadow:0 22px 40px -22px rgba(21,17,14,.45)}
+.card.fx-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 60%)}
+.tile .ta{transition:transform .5s var(--spring)}
+.tile.fx-down .ta{transform:rotate(-6deg) scale(1.06)}
+.add{box-shadow:0 6px 14px -8px rgba(21,17,14,.6)}
+.add.ok{animation:addOk .5s var(--spring)}
+@keyframes addOk{40%{transform:scale(1.12)}}
+/* sheet: springier open, blurred backdrop, handle hints swipe */
+.sheet .scrim{backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:opacity .45s var(--soft),backdrop-filter .45s var(--soft),-webkit-backdrop-filter .45s var(--soft)}
+.sheet.open .scrim{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.sheet .panel{transition:transform .62s cubic-bezier(.2,1.12,.36,1);box-shadow:0 -18px 50px -20px rgba(0,0,0,.45);touch-action:pan-y}
+.grab{width:44px;height:5px;transition:background .2s,width .3s var(--spring)}
+.panel:active .grab{width:60px;background:#BFAF95}
+.sheet.open .sh-art{animation:artPop .7s var(--spring) .05s both}
+@keyframes artPop{from{transform:scale(.92);opacity:.4}}
+/* cart bar: arrives with a bounce, glows after each add */
+#cartbar{transition:transform .7s var(--spring)}
+#cartbar button{box-shadow:0 14px 34px -14px rgba(21,17,14,.7)}
+#cartbar button.fx-glow{animation:cartGlow .9s var(--soft)}
+@keyframes cartGlow{0%{box-shadow:0 0 0 0 rgba(242,182,50,.7),0 14px 34px -14px rgba(21,17,14,.7)}100%{box-shadow:0 0 0 16px rgba(242,182,50,0),0 14px 34px -14px rgba(21,17,14,.7)}}
+#cartbar .go{transition:transform .4s var(--spring)}
+#cartbar button:active .go{transform:translateX(4px)}
+.fx-plus{position:fixed;z-index:96;transform:translate(-50%,0);font-family:var(--disp);font-weight:800;font-size:18px;color:var(--red);text-shadow:0 2px 0 #fff,0 0 12px rgba(255,255,255,.9);pointer-events:none;animation:plusUp .9s var(--soft) forwards}
+@keyframes plusUp{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}20%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
+/* order done: box springs in */
+#done .box{transition:transform .7s var(--spring),opacity .4s var(--soft)}
+/* games hub: tab pill springs, panels slide in */
+.seg-pill{transition:transform .55s var(--spring);box-shadow:0 6px 16px -8px rgba(242,182,50,.8)}
+.gpanel{animation:panelSlide .5s var(--soft)}
+@keyframes panelSlide{from{opacity:0;transform:translateY(10px) scale(.99)}}
+.gopt{transition-duration:.25s}
+.gopt.right{animation:optRight .6s var(--spring)}
+.gopt.wrong{animation:optWrong .45s ease}
+@keyframes optRight{40%{transform:scale(1.04)}}
+@keyframes optWrong{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* footer: Design by card with a slowly turning gold edge and a ringing phone icon */
+footer .credit{position:relative;isolation:isolate;overflow:hidden;padding:12px 22px 13px;border-radius:18px;box-shadow:0 14px 30px -14px rgba(21,17,14,.55)}
+footer .credit::before{content:"";position:absolute;inset:-60%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 70%,var(--brand) 82%,#FFE9A8 86%,var(--brand) 90%,transparent 100%);animation:credSpin 4.5s linear infinite}
+footer .credit::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:16px;background:radial-gradient(120% 140% at 50% 0%,#2A2019 0,var(--ink) 70%)}
+@keyframes credSpin{to{transform:rotate(360deg)}}
+footer .credit .cr-n svg{animation:ring 3.2s ease-in-out 1.2s infinite;transform-origin:50% 50%}
+@keyframes ring{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-16deg)}70%{transform:rotate(14deg)}74%{transform:rotate(-12deg)}78%{transform:rotate(10deg)}82%{transform:rotate(0)}}
+footer .credit .cr-n{text-shadow:0 0 18px rgba(255,194,26,.35)}
+footer .credit.fx-down{transform:scale(.95)!important}
+footer .f-brand .cc-badge{transition:transform .8s var(--spring)}
+footer.in-view .f-brand .cc-badge{transform:rotate(360deg)}
+/* focus rings look the same everywhere */
+:focus-visible{outline-color:var(--mus2)}
+@media (prefers-reduced-motion:reduce){.fx-rip,.fx-plus,.card::after,.hero-t em,footer .credit::before,footer .credit .cr-n svg{animation:none!important}.fx-prog{display:none}}
+
 </style>
 <style>#demoNote{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(18,13,10,.88);color:#FFC21A;border:1px solid #FFC21A;border-radius:999px;padding:6px 14px;font:700 11.5px/1.2 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}#demoMark{position:fixed;inset:0;z-index:9998;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%3E%3Ctext%20x%3D%27150%27%20y%3D%27105%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-28%20150%20100%29%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2715%27%20font-weight%3D%27700%27%20fill%3D%27rgba%28120%2C100%2C80%2C0.13%29%27%3E%C3%96RNEK%20TASARIM%20%C2%B7%20%C4%B0Z%C4%B0NS%C4%B0Z%20KULLANILAMAZ%3C/text%3E%3C/svg%3E");background-repeat:repeat}@media print{#demoNote{position:absolute}}</style></head>
 <body><div id="demoMark" aria-hidden="true"></div><div id="demoNote" role="note">Örnek tasarım, izinsiz kullanılamaz</div>
@@ -1015,6 +1100,72 @@ var walk=$('walk');
 var pul={say:function(){return false;},walk:function(){if(reduce||walk.classList.contains('go'))return;walk.classList.add('go');setTimeout(function(){walk.classList.remove('go');},7700);}};
 window.CC.pul=pul;
 var foot=document.querySelector('footer');if(foot&&'IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)pul.walk();},{threshold:.5}).observe(foot);}
+})();
+
+/* Cajun Corner touch & motion layer: ripples, spring presses, light haptics, scroll progress,
+   parallax, swipe-to-close sheets, "+1" bubbles. Transform/opacity only; honours reduced motion. */
+(function(){
+'use strict';
+var CC=window.CC=window.CC||{},reduce=!!CC.reduce,doc=document,root=doc.documentElement;
+var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16);};
+/* light haptic tick where the phone supports it (Android); silent elsewhere */
+function buzz(ms){try{if(!reduce&&navigator.vibrate)navigator.vibrate(ms||8);}catch(e){}}
+CC.buzz=buzz;
+/* iOS only applies :active when a touch listener exists */
+doc.addEventListener('touchstart',function(){},{passive:true});
+
+/* ---------- ripple + spring press ---------- */
+var SEL='.card,.row,.tile,.add,.gb,.chip,.gopt,.big,#cartbar button,.credit,.seg button,.jokers button,.qty button,.dbtn,#skip,.close,.sh-buy .add';
+function ripple(el,x,y){var r=el.getBoundingClientRect();if(!r.width)return;var s=Math.max(r.width,r.height)*2.2;
+ var cs=getComputedStyle(el);if(cs.position==='static')el.style.position='relative';if(cs.overflow==='visible')el.classList.add('fx-clip');
+ var d=doc.createElement('span');d.className='fx-rip'+(el.matches('.card,.row,.tile,.credit,.gopt')?' soft':'');
+ d.style.width=d.style.height=s+'px';d.style.left=(x-r.left-s/2)+'px';d.style.top=(y-r.top-s/2)+'px';el.appendChild(d);
+ setTimeout(function(){d.classList.add('out');},260);setTimeout(function(){d.remove();},900);}
+doc.addEventListener('pointerdown',function(e){if(e.button>0)return;var el=e.target.closest&&e.target.closest(SEL);if(!el||el.disabled)return;
+ el.classList.add('fx-down');if(!reduce)ripple(el,e.clientX,e.clientY);
+ function up(){el.classList.remove('fx-down');el.classList.add('fx-up');setTimeout(function(){el.classList.remove('fx-up');},420);
+  window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);}
+ window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);},{passive:true});
+
+/* ---------- scroll progress + parallax + nav shadow ---------- */
+var bar=doc.createElement('div');bar.className='fx-prog';bar.setAttribute('aria-hidden','true');doc.body.appendChild(bar);
+var hero=doc.querySelector('.hero'),h3=doc.getElementById('hero3d'),ticking=false;
+function onScroll(){ticking=false;var y=window.pageYOffset||root.scrollTop,max=Math.max(1,root.scrollHeight-window.innerHeight);
+ bar.style.transform='scaleX('+Math.min(1,y/max).toFixed(4)+')';
+ if(!reduce&&hero){var hh=hero.offsetHeight;if(y<hh+40){hero.style.setProperty('--py',(y*.35).toFixed(1)+'px');if(h3)h3.style.translate='0 '+(y*.18).toFixed(1)+'px';}}}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;raf(onScroll);}},{passive:true});onScroll();
+
+/* ---------- desktop only: cards lean toward the pointer ---------- */
+if(!reduce&&window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+ doc.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card,.tile,.credit');if(!c)return;var r=c.getBoundingClientRect();
+  var px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--rx',(-py*4).toFixed(2)+'deg');c.style.setProperty('--ry',(px*5).toFixed(2)+'deg');
+  c.style.setProperty('--mx',((px+.5)*100).toFixed(1)+'%');c.style.setProperty('--my',((py+.5)*100).toFixed(1)+'%');c.classList.add('fx-tilt');},{passive:true});
+ doc.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('.fx-tilt');if(c&&!c.contains(e.relatedTarget)){c.classList.remove('fx-tilt');c.style.removeProperty('--rx');c.style.removeProperty('--ry');}},{passive:true});}
+
+/* ---------- swipe down to close the product sheet and the cart ---------- */
+[].forEach.call(doc.querySelectorAll('.sheet'),function(sh){var p=sh.querySelector('.panel');if(!p)return;var y0=0,dy=0,on=false,t0=0;
+ function start(e){if(p.scrollTop>2)return;var t=e.target;if(t.closest('button,input,canvas,.qty'))return;var r=p.getBoundingClientRect();if(e.clientY-r.top>150&&!t.closest('.grab'))return;
+  on=true;y0=e.clientY;dy=0;t0=Date.now();p.style.transition='none';}
+ p.addEventListener('pointerdown',start,{passive:true});
+ window.addEventListener('pointermove',function(e){if(!on)return;dy=Math.max(0,e.clientY-y0);p.style.transform='translateY('+dy+'px)';sh.querySelector('.scrim').style.opacity=String(Math.max(0,1-dy/420));},{passive:true});
+ function end(){if(!on)return;on=false;p.style.transition='';sh.querySelector('.scrim').style.opacity='';var fast=dy>40&&Date.now()-t0<220;
+  if(dy>120||fast){p.style.transform='';var c=sh.querySelector('.close');if(c)c.click();}else p.style.transform='';}
+ window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);});
+
+/* ---------- "+1" bubble and haptic when something goes into the cart ---------- */
+function plusOne(src){if(reduce||!src)return;var r=src.getBoundingClientRect();if(!r.width)return;var b=doc.createElement('div');b.className='fx-plus';b.textContent='+1';
+ b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top)+'px';doc.body.appendChild(b);setTimeout(function(){b.remove();},900);}
+doc.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-add],#shAdd');if(!b||b.disabled)return;buzz(12);plusOne(b);
+ var cb=doc.querySelector('#cartbar button');if(cb){setTimeout(function(){cb.classList.remove('fx-glow');void cb.offsetWidth;cb.classList.add('fx-glow');},reduce?0:560);}},true);
+doc.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#orderBtn,#aDrop,#bStart,#aStart,#cTeam,.gopt,.credit');if(t&&!t.disabled)buzz(t.id==='orderBtn'?[10,40,16]:8);},true);
+
+/* ---------- footer badge turns once when it comes into view ---------- */
+var ft=doc.querySelector('footer');if(ft&&'IntersectionObserver' in window){var fio=new IntersectionObserver(function(es){if(es[0].isIntersecting){ft.classList.add('in-view');fio.disconnect();}},{threshold:.4});fio.observe(ft);}
+
+/* ---------- section titles: the number counts in when the header appears ---------- */
+if(!reduce&&'IntersectionObserver' in window){var nio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;nio.unobserve(e.target);var n=e.target,to=parseInt(n.textContent,10);if(!(to>1))return;
+  var t0=null;function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/600),v=Math.max(1,Math.round(to*(1-Math.pow(1-k,3))));n.textContent=(v<10?'0':'')+v;if(k<1)raf(step);}raf(step);});},{threshold:.6});
+ [].forEach.call(doc.querySelectorAll('.sh .num'),function(n){nio.observe(n);});}
 })();
 
 </script>
