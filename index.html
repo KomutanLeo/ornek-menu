@@ -497,6 +497,9 @@ html:not(.js) .hero-top .brand,.err .hero-top .brand,html:not(.js) .hero-pul,htm
 .pulsay p{margin:0}
 @media (prefers-reduced-motion:reduce){.qbox.in,.gopts .gopt{animation:none}}
 
+/* side hint bubbles off */
+#peek{display:none!important}
+
 </style>
 <style>#demoNote{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:rgba(18,13,10,.88);color:#FFC21A;border:1px solid #FFC21A;border-radius:999px;padding:6px 14px;font:700 11.5px/1.2 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}#demoMark{position:fixed;inset:0;z-index:9998;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27200%27%3E%3Ctext%20x%3D%27150%27%20y%3D%27105%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-28%20150%20100%29%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2715%27%20font-weight%3D%27700%27%20fill%3D%27rgba%28120%2C100%2C80%2C0.13%29%27%3E%C3%96RNEK%20TASARIM%20%C2%B7%20%C4%B0Z%C4%B0NS%C4%B0Z%20KULLANILAMAZ%3C/text%3E%3C/svg%3E");background-repeat:repeat}@media print{#demoNote{position:absolute}}</style></head>
 <body><div id="demoMark" aria-hidden="true"></div><div id="demoNote" role="note">Örnek tasarım, izinsiz kullanılamaz</div>
@@ -1041,7 +1044,8 @@ function confetti(){var c=$('conf');c.textContent='';var cols=['#E0412B','#F2B63
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 var peek=$('peek'),peekTxt=$('peekTxt'),walk=$('walk');
 var pul={busy:false,t:[],last:0,
- say:function(text,side,ms){if(this.busy||!started)return false;this.busy=true;this.last=Date.now();var self=this;
+ say:function(){return false;}, /* side hint bubbles switched off at the user's request */
+ _say:function(text,side,ms){if(this.busy||!started)return false;this.busy=true;this.last=Date.now();var self=this;
   peek.className=side==='r'?'r':'l';peekTxt.textContent=text;var b=$('peekBody');b.classList.remove('wave');
   raf(function(){raf(function(){peek.classList.add('show','talk');b.classList.add('wave');});});
   this.t.forEach(clearTimeout);this.t=[setTimeout(function(){self.hide();},ms||3600)];return true;},
